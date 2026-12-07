@@ -1,9 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
-  ArrowUpRight, Menu, X, MapPin, Mail,
-  Compass, UsersRound, Blocks, Workflow, LayoutDashboard, Component, Mic,
+  ArrowUpRight, ArrowUp, Menu, X, Mail, Copy, Check,
+  Compass, UsersRound, Blocks, Workflow, LayoutDashboard, Component,
 } from "lucide-react";
-import { ProjectPreview, type PreviewKey } from "./components/ProjectPreview";
 
 /* ─── Brand glyphs ─── */
 
@@ -77,10 +76,10 @@ function useTheme() {
 
 const SECTIONS = [
   { id: "about", label: "What I do" },
-  { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
+  { id: "work", label: "Work" },
   { id: "talks", label: "Talks" },
-  { id: "contact", label: "Contact" },
+  { id: "contact", label: "Let’s talk" },
 ];
 
 const EMAIL = "shvellanki@gmail.com";
@@ -92,9 +91,9 @@ const SOCIALS = [
 ];
 
 const ABOUT = [
-  { Icon: Compass, text: "I scope features with product and design, then build them end to end." },
-  { Icon: UsersRound, text: "I run discovery and feedback sessions with real users, measure what works, and iterate." },
-  { Icon: Blocks, text: "I build shared pieces, like design systems, that other teams reuse." },
+  { Icon: Compass, text: "I scope features with product and design, then build them end to end, like the AI tax-planning workflow I own at Ascend." },
+  { Icon: UsersRound, text: "I run discovery with the people who’ll use the product, most recently partner accounting firms, then measure what works and iterate." },
+  { Icon: Blocks, text: "I build shared pieces other teams reuse: I led the design system for Interac Verified, and built Highlighter UI." },
 ];
 
 type Role = { title: string; company: string; period: string; description: string; tags: string[] };
@@ -102,7 +101,7 @@ type Role = { title: string; company: string; period: string; description: strin
 /* Company label + total years; roles are matched by `company`. */
 const COMPANIES: { name: string; period: string }[] = [
   { name: "Ascend", period: "2026–now" },
-  { name: "Gen", period: "2022–2026" },
+  { name: "Gen Digital", period: "2022–2026" },
   { name: "Fiix by Rockwell Automation", period: "2021–2022" },
   { name: "Veriday Inc", period: "2021" },
 ];
@@ -117,14 +116,14 @@ const WORK: Role[] = [
   },
   {
     title: "Software Engineer, Windows UI",
-    company: "Gen",
+    company: "Gen Digital",
     period: "2025–2026",
-    description: "Owned Dark Web Monitoring for Norton 360 and Avast and shipped organic-upsell growth work with a global team. 50M+ users.",
+    description: "Owned Dark Web Monitoring in Norton 360 and Avast, products with 50M+ users, and shipped in-product upgrade flows with a global team.",
     tags: ["Svelte", "TypeScript", "Claude", "Cursor", "AI-assisted development"],
   },
   {
     title: "Software Engineer, Digital Trust Services",
-    company: "Gen",
+    company: "Gen Digital",
     period: "2022–2025",
     description: "Built product features and internal tools for Interac Verified, an identity verification product later acquired by Interac. Led its design system.",
     tags: ["React", "TypeScript", "Design systems", "Figma"],
@@ -145,40 +144,32 @@ const WORK: Role[] = [
   },
 ];
 
+type Shot = { light: string; dark: string; alt: string };
+
 type Project = {
   id: string; title: string; kind: string; KindIcon: typeof Workflow;
   description: string; tags: string[]; github: string;
-  live?: string; liveLabel?: string;
-  /* Real screenshot; projects without one fall back to the drawn preview */
-  image?: string; imageAlt?: string;
-  preview: PreviewKey;
+  live: string; liveLabel: string;
+  /* Real captures of the product in each theme, never a filtered copy */
+  shot: Shot;
 };
 
 const PROJECTS: Project[] = [
-  {
-    id: "recipe",
-    title: "Recipe Extraction",
-    kind: "LLM pipeline",
-    KindIcon: Workflow,
-    description: "Turns unstructured recipe PDFs into schema-validated JSON. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is checked against a JSON schema.",
-    tags: ["Python", "LangChain", "PyMuPDF", "JSON Schema"],
-    github: "https://github.com/ShrutiVellanki/recipe-extraction-demo",
-    live: "https://www.loom.com/share/dada9955b1fa4f92a69dd31d77d56442",
-    liveLabel: "Demo video",
-    preview: "recipe",
-  },
   {
     id: "finance",
     title: "Brightside Finance",
     kind: "Product",
     KindIcon: LayoutDashboard,
-    description: "A personal finance dashboard with net-worth tracking, budgeting, transactions, and interactive charts. Internationalized, responsive, and themeable.",
-    tags: ["React", "TypeScript", "Tailwind", "Recharts", "i18next"],
+    description: "A personal finance app with net-worth tracking, budgets, transactions and interactive charts, running on a year of seeded, reconciled demo data. Sign in with a one-time code or go straight to the demo. English and Spanish, light and dark.",
+    tags: ["React", "TypeScript", "Tailwind", "Recharts", "i18next", "Vitest"],
     github: "https://github.com/ShrutiVellanki/lavender-finance",
     live: "https://lavender-finance.vercel.app",
-    image: "/projects/lavender-finance.webp",
-    imageAlt: "Brightside Finance dashboard with a net-worth chart and account totals",
-    preview: "finance",
+    liveLabel: "Open the app",
+    shot: {
+      light: "/projects/brightside-budget-light.webp",
+      dark: "/projects/brightside-budget-dark.webp",
+      alt: "Brightside Finance budget page: spending against each category’s monthly limit",
+    },
   },
   {
     id: "storybook",
@@ -189,9 +180,28 @@ const PROJECTS: Project[] = [
     tags: ["React", "Storybook", "Tailwind", "TypeScript"],
     github: "https://github.com/ShrutiVellanki/lavender-storybook",
     live: "https://lavender-storybook.vercel.app",
-    image: "/projects/lavender-storybook.webp",
-    imageAlt: "Highlighter UI in Storybook, showing the Button docs page with its props table",
-    preview: "storybook",
+    liveLabel: "Open Storybook",
+    shot: {
+      light: "/projects/highlighter-ui-light.webp",
+      dark: "/projects/highlighter-ui-dark.webp",
+      alt: "Highlighter UI in Storybook: the StatCard component in a row of four dashboard figures",
+    },
+  },
+  {
+    id: "recipe",
+    title: "Recipe Extraction",
+    kind: "LLM pipeline",
+    KindIcon: Workflow,
+    description: "Turns unstructured recipe PDFs into schema-validated JSON. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is checked against a JSON schema.",
+    tags: ["Python", "LangChain", "PyMuPDF", "JSON Schema"],
+    github: "https://github.com/ShrutiVellanki/recipe-extraction-demo",
+    live: "https://www.loom.com/share/dada9955b1fa4f92a69dd31d77d56442",
+    liveLabel: "Watch the demo",
+    shot: {
+      light: "/projects/recipe-extraction-light.webp",
+      dark: "/projects/recipe-extraction-dark.webp",
+      alt: "A recipe PDF beside the JSON the pipeline extracted from it, with times, temperatures and grams per portion",
+    },
   },
 ];
 
@@ -200,13 +210,13 @@ const TALKS = [
     title: "The Current State of Cognitive Accessibility",
     event: "Toronto JavaScript Meetup",
     date: "Apr 2024",
-    link: "https://docs.google.com/presentation/d/1JY9PGEJFxRvTTRGSnXWxPeX7zwe-zKVvcjYojPiqGSU/edit?slide=id.g2cdf78d232d_0_593#slide=id.g2cdf78d232d_0_593",
+    link: "https://docs.google.com/presentation/d/1JY9PGEJFxRvTTRGSnXWxPeX7zwe-zKVvcjYojPiqGSU/present",
   },
   {
     title: "How to Add Accessibility Checks to Your Workflow",
     event: "Toronto JavaScript Meetup",
     date: "Sep 2023",
-    link: "https://docs.google.com/presentation/d/1fNus6C7VcLAzvOt0sP0vIMvvTH3_DRhFOT6VBsvqVAo/edit?slide=id.g282c81c7448_1_166#slide=id.g282c81c7448_1_166",
+    link: "https://docs.google.com/presentation/d/1fNus6C7VcLAzvOt0sP0vIMvvTH3_DRhFOT6VBsvqVAo/present",
   },
 ];
 
@@ -230,12 +240,44 @@ function ExtLink({ href, children, className = "", arrow = true }: { href: strin
   );
 }
 
+/* The product as it really looks in the current theme: two real captures, one shown at a time.
+   The hidden one is display:none, so a lazy image never downloads until the theme asks for it. */
+function ThemedShot({ shot, className = "" }: { shot: Shot; className?: string }) {
+  const common = { width: 1600, height: 1000, decoding: "async" as const, loading: "lazy" as const };
+  return (
+    <>
+      <img {...common} src={shot.light} alt={shot.alt} className={`dark:hidden ${className}`} />
+      <img {...common} src={shot.dark} alt={shot.alt} className={`hidden dark:block ${className}`} />
+    </>
+  );
+}
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number>(undefined);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2400);
+    } catch { /* clipboard blocked: the address stays visible to select by hand */ }
+  };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  return (
+    <button onClick={copy} className="inline-flex items-center gap-2 min-h-11 px-4 rounded-full border-2 border-ink font-semibold hover:bg-ink/5">
+      {copied ? <Check aria-hidden="true" className="w-4 h-4" /> : <Copy aria-hidden="true" className="w-4 h-4" />}
+      <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>
+    </button>
+  );
+}
+
 /* `wide`: heading on top and content across the full width (used by Projects).
-   `band`: sits on the pale-yellow closing band shared with the footer (Contact). */
+   `band`: sits on the raised closing band shared with the footer (Contact). */
 function Section({ id, title, wide, band, first, children }: { id: string; title: string; wide?: boolean; band?: boolean; first?: boolean; children: React.ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className={`scroll-mt-16 px-5 sm:px-10 ${band ? "bg-band" : ""}`}>
-      <div className={`max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-10 gap-y-10 ${band ? "pt-16 sm:pt-20 pb-20 sm:pb-28" : first ? "pt-16 sm:pt-20 pb-20 sm:pb-28" : "border-t-2 border-ink pt-8 pb-20 sm:pb-28"}`}>
+      <div className={`max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-10 gap-y-10 ${band || first ? "pt-16 sm:pt-20 pb-20 sm:pb-28" : "border-t-2 border-ink pt-8 pb-20 sm:pb-28"}`}>
         <h2 id={`${id}-h`} className={`${wide ? "lg:col-span-12" : "lg:col-span-4 lg:sticky lg:top-24"} self-start text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em]`}>
           {title}
         </h2>
@@ -251,6 +293,8 @@ export default function App() {
   const { dark, toggle } = useTheme();
   const [mobileNav, setMobileNav] = useState(false);
   const [active, setActive] = useState("");
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuWasOpen = useRef(false);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -261,28 +305,44 @@ export default function App() {
     return () => obs.disconnect();
   }, []);
 
-  // Esc closes the mobile menu
+  // Shared links like /#talks: the sections render after the browser has already looked for the
+  // anchor, so scroll to it once they exist.
   useEffect(() => {
-    if (!mobileNav) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
+  }, []);
+
+  // Full-screen mobile menu: Esc closes it, the page behind is inert (focus can't wander into it),
+  // and focus goes into the menu on open and back to its button on close.
+  useEffect(() => {
+    const behind = [document.getElementById("skip-link"), document.getElementById("main"), document.querySelector("footer")];
+    if (!mobileNav) {
+      behind.forEach((el) => el?.removeAttribute("inert"));
+      if (menuWasOpen.current) menuButton.current?.focus();
+      menuWasOpen.current = false;
+      return;
+    }
+    menuWasOpen.current = true;
+    behind.forEach((el) => el?.setAttribute("inert", ""));
+    document.querySelector<HTMLElement>("#mobile-nav a")?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileNav(false); };
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden"; // full-screen menu: keep the page behind it still
+    document.body.style.overflow = "hidden"; // keep the page behind it still
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
   }, [mobileNav]);
 
-
   return (
     <div className="min-h-screen bg-paper text-ink">
       <a
+        id="skip-link"
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-3 focus:font-semibold focus:bg-accent focus:text-on-accent"
       >
         Skip to content
       </a>
-
 
       {/* ── Nav ── */}
       <nav aria-label="Primary" className="fixed top-0 inset-x-0 z-50 bg-paper border-b-2 border-edge">
@@ -299,7 +359,7 @@ export default function App() {
                       href={`#${s.id}`}
                       aria-current={active === s.id ? "true" : undefined}
                       className={`inline-flex items-center h-9 px-3 rounded-full text-[15px] font-semibold ${
-                        active === s.id ? "bg-accent-soft text-[#0a0a0a]" : "hover:bg-ink/5"
+                        active === s.id ? "bg-accent-soft text-on-accent" : "hover:bg-ink/5"
                       }`}
                     >
                       {s.label}
@@ -309,13 +369,15 @@ export default function App() {
               </ul>
               <button
                 onClick={toggle}
-                aria-label={dark ? "Turn the lights on (light theme)" : "Turn the lights off (dark theme)"}
-                aria-pressed={!dark}
+                aria-label="Dark theme"
+                aria-pressed={dark}
+                title={dark ? "Turn the lights on" : "Turn the lights off"}
                 className="toon ml-3"
               >
                 <Bulb on={!dark} />
               </button>
               <button
+                ref={menuButton}
                 onClick={() => setMobileNav(!mobileNav)}
                 className="toon md:hidden ml-3"
                 aria-label={mobileNav ? "Close menu" : "Open menu"}
@@ -328,7 +390,7 @@ export default function App() {
           </div>
         </div>
         {mobileNav && (
-          <div id="mobile-nav" className="md:hidden sheet-in fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-paper border-t-2 border-ink px-5 pt-4 pb-10 flex flex-col">
+          <div id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu" className="md:hidden sheet-in fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-paper border-t-2 border-ink px-5 pt-4 pb-10">
             <ul>
               {SECTIONS.map((s) => (
                 <li key={s.id} className="border-b border-ink/25">
@@ -339,56 +401,39 @@ export default function App() {
                     className="flex items-center justify-between min-h-16 text-[2rem] font-extrabold tracking-[-0.03em]"
                   >
                     <span className={active === s.id ? "underline decoration-[3px] underline-offset-[8px]" : ""}>{s.label}</span>
-                    {active === s.id && <span className="text-[14px] font-semibold tracking-normal px-2.5 py-0.5 rounded-full bg-accent-soft text-[#0a0a0a]">You’re here</span>}
+                    {active === s.id && <span className="text-[14px] font-semibold tracking-normal px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent">You’re here</span>}
                   </a>
                 </li>
               ))}
             </ul>
-            <div className="mt-auto pt-10 flex items-center gap-4">
-              <a href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} className="group inline-flex">
-                <span className="toon"><Mail aria-hidden="true" className="w-5 h-5" /></span>
-              </a>
-              {SOCIALS.map(({ href, label, Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="group inline-flex">
-                  <span className="toon"><Icon className="w-[18px] h-[18px]" /></span>
-                  <span className="sr-only">{label} (opens in a new tab)</span>
-                </a>
-              ))}
-            </div>
           </div>
         )}
       </nav>
 
       <main id="main">
         {/* ══════════════ HERO ══════════════ */}
-        <header id="top" className="hero-band bg-band px-5 sm:px-10 pt-32 pb-20 sm:pt-40 sm:pb-28">
-          <div className="max-w-6xl mx-auto w-full">
+        <header id="top" className="hero-band bg-band px-5 sm:px-10 pt-28 pb-16 sm:pt-36 sm:pb-24">
+          <div className="max-w-6xl mx-auto">
             <div className="hero-in">
-              <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-lg font-medium">
-                <span className="inline-flex items-center gap-1.5 text-muted">
-                  <MapPin aria-hidden="true" className="w-[1.15em] h-[1.15em] fill-accent-soft text-[#0a0a0a] dark:fill-transparent dark:text-accent-soft" strokeWidth={1.75} /> Toronto
-                </span>
-              </p>
-              <h1 className="mt-4 text-[clamp(3rem,8vw,5.33rem)] font-extrabold leading-[0.92] tracking-[-0.035em]">
+              <h1 className="text-[clamp(3rem,8vw,5.33rem)] font-extrabold leading-[0.92] tracking-[-0.035em]">
                 Shruti Vellanki
               </h1>
-              <p className="mt-8 max-w-[22ch] text-[clamp(1.6rem,3.2vw,2.5rem)] leading-[1.35] tracking-[-0.015em] font-normal">
-                Product engineer. Currently building an AI platform for accounting firms.
+              <p className="mt-6 max-w-[26ch] text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.35] tracking-[-0.015em]">
+                Product engineer in Toronto, building an AI platform for accounting firms.
               </p>
-              <div className="mt-10 flex flex-wrap items-center gap-4 text-[17px] font-semibold">
-                <a href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} className="group inline-flex items-center min-h-11">
-                  <span className="toon">
-                    <Mail aria-hidden="true" className="w-5 h-5" />
-                  </span>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[16px] font-semibold">
+                <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full bg-accent-soft text-on-accent border-2 border-ink hover:bg-[var(--accent-soft-hover)] transition-colors duration-150">
+                  <Mail aria-hidden="true" className="w-[18px] h-[18px]" /> Email me
                 </a>
-                {SOCIALS.map(({ href, label, Icon }) => (
-                  <ExtLink key={label} href={href} arrow={false} className="hover:text-ink">
-                    <span className="toon">
-                      <Icon className="w-[18px] h-[18px]" />
-                    </span>
-                    <span className="sr-only">{label}</span>
-                  </ExtLink>
-                ))}
+                <ul className="flex items-center gap-5">
+                  {SOCIALS.map(({ href, label, Icon }) => (
+                    <li key={label}>
+                      <ExtLink href={href} arrow={false} className={linkU}>
+                        <Icon className="w-4 h-4" /> {label}
+                      </ExtLink>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -396,13 +441,49 @@ export default function App() {
 
         {/* ══════════════ ABOUT ══════════════ */}
         <Section id="about" title="What I do" first>
-          <ul className="max-w-[44ch] space-y-6 text-[clamp(1.15rem,1.8vw,1.35rem)] leading-[1.5] tracking-[-0.01em]">
+          <ul className="max-w-[46ch] space-y-7 text-[clamp(1.15rem,1.8vw,1.35rem)] leading-[1.5] tracking-[-0.01em]">
             {ABOUT.map(({ Icon, text }) => (
-              <li key={text} className="group grid grid-cols-[3rem_1fr] gap-4 items-start">
-                <span aria-hidden="true" className="toon toon-lg">
-                  <Icon className="w-6 h-6" strokeWidth={2} />
-                </span>
-                <span className="pt-1.5">{text}</span>
+              <li key={text} className="grid grid-cols-[2rem_1fr] gap-4 items-start">
+                <Icon aria-hidden="true" className="w-7 h-7 mt-0.5" strokeWidth={1.75} />
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        {/* ══════════════ PROJECTS: real captures, large enough to read ══════════════ */}
+        <Section id="projects" title="Projects" wide>
+          <ul className="space-y-20 sm:space-y-28">
+            {PROJECTS.map((p, i) => (
+              <li key={p.id} id={`project-${p.id}`} className="scroll-mt-24 grid lg:grid-cols-12 gap-x-10 gap-y-6 lg:items-center">
+                <a
+                  href={p.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className={`group block overflow-hidden border-2 border-ink bg-paper lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}
+                >
+                  <ThemedShot shot={p.shot} className="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.02]" />
+                </a>
+                <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}>
+                  <p className="inline-flex items-center gap-2 text-[15px] font-medium text-muted">
+                    <p.KindIcon aria-hidden="true" className="w-4 h-4" /> {p.kind}
+                  </p>
+                  <h3 className="mt-1 text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold leading-[1.15] tracking-[-0.025em]">
+                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="group/title inline-flex items-center gap-2 min-h-11 decoration-2 underline-offset-[6px] hover:underline">
+                      {p.title}
+                      <ArrowUpRight aria-hidden="true" className="w-[0.6em] h-[0.6em] transition-transform duration-300 ease-out group-hover/title:-translate-y-0.5 group-hover/title:translate-x-0.5" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </h3>
+                  <p className="mt-3 text-[17px] leading-relaxed max-w-[52ch]">{p.description}</p>
+                  <p className="mt-3 text-[15px] text-muted">{p.tags.join(", ")}</p>
+                  <div className="mt-4 flex flex-wrap gap-x-6">
+                    <ExtLink href={p.live} className={`font-semibold ${linkU}`}>{p.liveLabel}</ExtLink>
+                    <ExtLink href={p.github} className={`font-semibold ${linkU}`}>Code</ExtLink>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
@@ -418,11 +499,11 @@ export default function App() {
                 <li key={c.name} className={`py-8 last:pb-0 ${ci ? "border-t border-ink" : "pt-0 sm:pt-2"} ${multi ? "" : "grid sm:grid-cols-[7rem_1fr] gap-x-8 gap-y-1"}`}>
                   {multi ? (
                     /* Several roles at one company: each role's dates sit in the left column,
-                       joined by a short line running down the gutter */
-                    <ol className="relative space-y-8">
+                       joined by a short line running down the gutter (a light rule on phones) */
+                    <ol className="relative">
                       <span aria-hidden="true" className="hidden sm:block absolute left-[calc(8rem-1px)] top-3 bottom-3 w-0.5 bg-ink" />
                       {roles.map((r) => (
-                        <li key={r.title} className="relative grid sm:grid-cols-[7rem_1fr] gap-x-8 gap-y-1">
+                        <li key={r.title} className="relative grid sm:grid-cols-[7rem_1fr] gap-x-8 gap-y-1 [&+&]:mt-8 [&+&]:pt-8 [&+&]:border-t [&+&]:border-ink/25 sm:[&+&]:pt-0 sm:[&+&]:border-t-0">
                           <span className="text-[16px] font-medium text-muted tabular-nums sm:pt-1">{r.period}</span>
                           <div className="relative">
                             <span aria-hidden="true" className="hidden sm:block absolute -left-[1.375rem] top-[0.55rem] w-3 h-3 rounded-full bg-accent-soft border-2 border-ink" />
@@ -436,15 +517,13 @@ export default function App() {
                     </ol>
                   ) : (
                     <>
-                    <span className="text-[16px] font-medium text-muted tabular-nums sm:pt-1">
-                      {ci === 0 ? <span className="inline-block px-2 rounded-full bg-accent-soft text-on-accent font-bold">{c.period}</span> : c.period}
-                    </span>
-                    <div>
-                      <h3 className="text-[1.375rem] font-bold leading-snug tracking-[-0.015em]">{roles[0].title}</h3>
-                      <p className="text-[16px] text-muted">{c.name}</p>
-                      <p className="mt-3 text-[17px] leading-relaxed max-w-[62ch]">{roles[0].description}</p>
-                      <p className="mt-3 text-[15px] text-muted">{roles[0].tags.join(", ")}</p>
-                    </div>
+                      <span className="text-[16px] font-medium text-muted tabular-nums sm:pt-1">{c.period}</span>
+                      <div>
+                        <h3 className="text-[1.375rem] font-bold leading-snug tracking-[-0.015em]">{roles[0].title}</h3>
+                        <p className="text-[16px] text-muted">{c.name}</p>
+                        <p className="mt-3 text-[17px] leading-relaxed max-w-[62ch]">{roles[0].description}</p>
+                        <p className="mt-3 text-[15px] text-muted">{roles[0].tags.join(", ")}</p>
+                      </div>
                     </>
                   )}
                 </li>
@@ -453,63 +532,18 @@ export default function App() {
           </ol>
         </Section>
 
-        {/* ══════════════ PROJECTS ══════════════ */}
-        <Section id="projects" title="Projects" wide>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-            {PROJECTS.map((p) => (
-              <li key={p.id} id={`project-${p.id}`} className="scroll-mt-24 flex flex-col">
-                <div className="relative aspect-[16/10] overflow-hidden border-2 border-ink">
-                  {p.image ? (
-                    <img src={p.image} alt={p.imageAlt ?? ""} width={960} height={600} loading="lazy" decoding="async"
-                      className="shot absolute inset-0 w-full h-full object-cover object-left-top" />
-                  ) : (
-                    <ProjectPreview kind={p.preview} accent="iris" className="mono-img absolute inset-0 w-full h-full" />
-                  )}
-                </div>
-                <p className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium text-muted">
-                  <p.KindIcon aria-hidden="true" className="w-4 h-4" /> {p.kind}
-                </p>
-                <h3 className="mt-1 text-[1.45rem] font-bold leading-[1.2] tracking-[-0.02em]">
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="group/title inline-flex items-baseline gap-2 decoration-2 underline-offset-[6px] hover:underline">
-                    {p.title}
-                    <ArrowUpRight aria-hidden="true" className="w-[0.6em] h-[0.6em] self-center transition-transform duration-300 ease-out group-hover/title:-translate-y-0.5 group-hover/title:translate-x-0.5" />
-                    <span className="sr-only"> (code on GitHub, opens in a new tab)</span>
-                  </a>
-                </h3>
-                <p className="mt-2 text-[16px] leading-relaxed">{p.description}</p>
-                <p className="mt-2 text-[14px] text-muted">{p.tags.join(", ")}</p>
-                {p.live && (
-                  <div className="mt-auto pt-3">
-                    <ExtLink href={p.live} className={`font-semibold ${linkU}`}>{p.liveLabel ?? "Live site"}</ExtLink>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        </Section>
-
         {/* ══════════════ TALKS ══════════════ */}
         <Section id="talks" title="Talks">
           <ul>
             {TALKS.map((t, i) => (
-              <li key={t.title} className={`[&:last-child>a]:pb-0 ${i ? "border-t border-ink" : ""}`}>
-                <a
-                  href={t.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group grid sm:grid-cols-[1fr_auto] items-end gap-x-8 gap-y-3 py-7"
-                >
-                  <span>
-                    <span className="block text-[clamp(1.4rem,2.6vw,1.9rem)] font-bold leading-[1.3] tracking-[-0.02em] decoration-2 underline-offset-[6px] group-hover:underline">{t.title}</span>
-                    <span className="mt-3 inline-flex items-center gap-2 text-[16px] opacity-80">
-                      <Mic aria-hidden="true" className="w-4 h-4" /> {t.event}, {t.date}
-                    </span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-semibold">
-                    Slides <ArrowUpRight aria-hidden="true" className="w-4 h-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </span>
-                </a>
+              <li key={t.title} className={`grid sm:grid-cols-[1fr_auto] items-end gap-x-8 gap-y-3 py-7 last:pb-0 ${i ? "border-t border-ink" : "pt-0 sm:pt-2"}`}>
+                <div>
+                  <h3 className="text-[clamp(1.4rem,2.6vw,1.9rem)] font-bold leading-[1.3] tracking-[-0.02em]">{t.title}</h3>
+                  <p className="mt-2 text-[16px] text-muted">{t.event}, {t.date}</p>
+                </div>
+                <ExtLink href={t.link} className={`font-semibold ${linkU}`}>
+                  Slides<span className="sr-only"> for {t.title}</span>
+                </ExtLink>
               </li>
             ))}
           </ul>
@@ -520,18 +554,18 @@ export default function App() {
           <p className="max-w-[44ch] text-[clamp(1.15rem,1.8vw,1.35rem)] leading-[1.5]">
             Happy to chat with AI builders, product people, or anyone who knows a good coffee shop.
           </p>
-          <a href={`mailto:${EMAIL}`} className="group mt-8 inline-flex items-center gap-4 min-h-11 [overflow-wrap:anywhere]">
-            <span className="toon shrink-0"><Mail aria-hidden="true" className="w-5 h-5" /></span>
-            <span className="text-[clamp(1.25rem,2.2vw,1.6rem)] font-bold tracking-[-0.015em] underline decoration-2 underline-offset-[6px] decoration-ink/30 group-hover:decoration-ink transition-[text-decoration-color] duration-200">{EMAIL}</span>
-          </a>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-3 min-h-11 [overflow-wrap:anywhere] text-[clamp(1.5rem,3.4vw,2.6rem)] font-extrabold tracking-[-0.025em] underline decoration-[3px] underline-offset-[8px] decoration-accent hover:decoration-ink transition-[text-decoration-color] duration-200">
+              {EMAIL}
+            </a>
+            <CopyEmail />
+          </div>
         </Section>
       </main>
 
       <footer className="px-5 sm:px-10 bg-band">
         <div className="max-w-6xl mx-auto border-t border-ink/25 py-8 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end text-[15px]">
-          <div className="space-y-2">
-            <p className="text-muted">© {new Date().getFullYear()} Shruti Vellanki</p>
-          </div>
+          <p className="text-muted">© {new Date().getFullYear()} Shruti Vellanki</p>
           <div className="flex flex-wrap items-center gap-x-6">
             {SOCIALS.map(({ href, label }) => (
               <ExtLink key={label} href={href} className="font-semibold hover:underline underline-offset-4 decoration-2">
@@ -540,9 +574,9 @@ export default function App() {
             ))}
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })}
-              className="inline-flex items-center min-h-11 font-semibold hover:underline underline-offset-4 decoration-2"
+              className="inline-flex items-center gap-1.5 min-h-11 font-semibold hover:underline underline-offset-4 decoration-2"
             >
-              Back to top ↑
+              Back to top <ArrowUp aria-hidden="true" className="w-4 h-4" />
             </button>
           </div>
         </div>
