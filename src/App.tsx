@@ -76,7 +76,7 @@ function useTheme() {
 /* ─── Data ─── */
 
 const SECTIONS = [
-  { id: "about", label: "About" },
+  { id: "about", label: "What I do" },
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
   { id: "talks", label: "Talks" },
@@ -112,7 +112,7 @@ const WORK: Role[] = [
     title: "Product Engineer, AI Team",
     company: "Ascend",
     period: "2026–now",
-    description: "Own an AI-native tax planning workflow in production, from discovery and UX to AI systems design: tool calls, system prompts, model selection, context management and output refinement. Run discovery directly with partner accounting firms and product leadership, prototyping to validate ideas before they're built.",
+    description: "Own an AI-native tax planning workflow in production, end to end. Run discovery with partner accounting firms and product leadership, and prototype to test ideas before they're built. Then design the AI system behind it: tool calls, system prompts, model selection and context management.",
     tags: ["Evals", "AI systems design", "Prompting", "Tool calling", "Product discovery"],
   },
   {
@@ -147,7 +147,11 @@ const WORK: Role[] = [
 
 type Project = {
   id: string; title: string; kind: string; KindIcon: typeof Workflow;
-  description: string; tags: string[]; github: string; live?: string; preview: PreviewKey;
+  description: string; tags: string[]; github: string;
+  live?: string; liveLabel?: string;
+  /* Real screenshot; projects without one fall back to the drawn preview */
+  image?: string; imageAlt?: string;
+  preview: PreviewKey;
 };
 
 const PROJECTS: Project[] = [
@@ -156,9 +160,11 @@ const PROJECTS: Project[] = [
     title: "Recipe Extraction",
     kind: "LLM pipeline",
     KindIcon: Workflow,
-    description: "Turns unstructured recipe PDFs into clean, structured data.",
-    tags: ["Python", "LangChain", "PyMuPDF"],
+    description: "Turns unstructured recipe PDFs into schema-validated JSON. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is checked against a JSON schema.",
+    tags: ["Python", "LangChain", "PyMuPDF", "JSON Schema"],
     github: "https://github.com/ShrutiVellanki/recipe-extraction-demo",
+    live: "https://www.loom.com/share/dada9955b1fa4f92a69dd31d77d56442",
+    liveLabel: "Demo video",
     preview: "recipe",
   },
   {
@@ -170,6 +176,8 @@ const PROJECTS: Project[] = [
     tags: ["React", "TypeScript", "Tailwind", "Recharts", "i18next"],
     github: "https://github.com/ShrutiVellanki/lavender-finance",
     live: "https://lavender-finance.vercel.app",
+    image: "/projects/lavender-finance.webp",
+    imageAlt: "Lavender Finance dashboard with a net-worth chart and account totals",
     preview: "finance",
   },
   {
@@ -181,6 +189,8 @@ const PROJECTS: Project[] = [
     tags: ["React", "Storybook", "Tailwind", "TypeScript"],
     github: "https://github.com/ShrutiVellanki/lavender-storybook",
     live: "https://lavender-storybook.vercel.app",
+    image: "/projects/lavender-storybook.webp",
+    imageAlt: "Lavender Storybook showing the credit card form component and its controls",
     preview: "storybook",
   },
 ];
@@ -198,6 +208,13 @@ const TALKS = [
     date: "Sep 2023",
     link: "https://docs.google.com/presentation/d/1fNus6C7VcLAzvOt0sP0vIMvvTH3_DRhFOT6VBsvqVAo/edit?slide=id.g282c81c7448_1_166#slide=id.g282c81c7448_1_166",
   },
+];
+
+/* Hero "Now" panel: each line points to the section that has the detail */
+const NOW = [
+  { label: "Working on", text: `${WORK[0].title} at ${WORK[0].company}`, href: "#work" },
+  { label: "Latest build", text: PROJECTS[1].title, href: `#project-${PROJECTS[1].id}` },
+  { label: "Latest talk", text: TALKS[0].title, href: "#talks" },
 ];
 
 /* ─── Shared bits ─── */
@@ -352,8 +369,8 @@ export default function App() {
       <main id="main">
         {/* ══════════════ HERO ══════════════ */}
         <header id="top" className="hero-band bg-band px-5 sm:px-10 pt-32 pb-20 sm:pt-40 sm:pb-28">
-          <div className="max-w-6xl mx-auto w-full">
-            <div className="hero-in">
+          <div className="max-w-6xl mx-auto w-full lg:grid lg:grid-cols-12 lg:gap-x-10 lg:items-end">
+            <div className="hero-in lg:col-span-7">
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-lg font-medium">
                 <span className="inline-flex items-center gap-1.5 text-muted">
                   <MapPin aria-hidden="true" className="w-[1.15em] h-[1.15em] fill-accent-soft text-[#0a0a0a] dark:fill-transparent dark:text-accent-soft" strokeWidth={1.75} /> Toronto
@@ -381,6 +398,22 @@ export default function App() {
                 ))}
               </div>
             </div>
+            <aside aria-labelledby="now-h" className="hidden lg:block lg:col-span-5 hero-in">
+              <div className="border-2 border-ink bg-paper">
+                <h2 id="now-h" className="px-5 py-3 border-b-2 border-ink text-[15px] font-bold">Now</h2>
+                <ul className="divide-y divide-ink/25">
+                  {NOW.map((n) => (
+                    <li key={n.label}>
+                      <a href={n.href} className="group grid grid-cols-[6rem_1fr_auto] items-baseline gap-3 px-5 py-4 hover:bg-ink/5">
+                        <span className="text-[14px] font-medium text-muted">{n.label}</span>
+                        <span className="text-[16px] font-semibold leading-snug">{n.text}</span>
+                        <span aria-hidden="true" className="transition-transform duration-300 ease-out group-hover:translate-y-0.5">↓</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
           </div>
         </header>
 
@@ -449,7 +482,12 @@ export default function App() {
             {PROJECTS.map((p) => (
               <li key={p.id} id={`project-${p.id}`} className="scroll-mt-24 flex flex-col">
                 <div className="relative aspect-[16/10] overflow-hidden border-2 border-ink">
-                  <ProjectPreview kind={p.preview} accent="iris" className="mono-img absolute inset-0 w-full h-full" />
+                  {p.image ? (
+                    <img src={p.image} alt={p.imageAlt ?? ""} width={960} height={600} loading="lazy" decoding="async"
+                      className="shot absolute inset-0 w-full h-full object-cover object-left-top" />
+                  ) : (
+                    <ProjectPreview kind={p.preview} accent="iris" className="mono-img absolute inset-0 w-full h-full" />
+                  )}
                 </div>
                 <p className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium text-muted">
                   <p.KindIcon aria-hidden="true" className="w-4 h-4" /> {p.kind}
@@ -465,7 +503,7 @@ export default function App() {
                 <p className="mt-2 text-[14px] text-muted">{p.tags.join(", ")}</p>
                 {p.live && (
                   <div className="mt-auto pt-3">
-                    <ExtLink href={p.live} className={`font-semibold ${linkU}`}>Live site</ExtLink>
+                    <ExtLink href={p.live} className={`font-semibold ${linkU}`}>{p.liveLabel ?? "Live site"}</ExtLink>
                   </div>
                 )}
               </li>
