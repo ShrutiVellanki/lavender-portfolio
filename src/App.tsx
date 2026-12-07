@@ -210,13 +210,6 @@ const TALKS = [
   },
 ];
 
-/* Hero "Now" panel: each line points to the section that has the detail */
-const NOW = [
-  { label: "Working on", text: `${WORK[0].title} at ${WORK[0].company}`, href: "#work" },
-  { label: "Latest build", text: PROJECTS[1].title, href: `#project-${PROJECTS[1].id}` },
-  { label: "Latest talk", text: TALKS[0].title, href: "#talks" },
-];
-
 /* ─── Shared bits ─── */
 
 const linkU = "underline decoration-[1.5px] underline-offset-[6px] decoration-ink/35 hover:decoration-ink transition-[text-decoration-color] duration-200";
@@ -369,8 +362,8 @@ export default function App() {
       <main id="main">
         {/* ══════════════ HERO ══════════════ */}
         <header id="top" className="hero-band bg-band px-5 sm:px-10 pt-32 pb-20 sm:pt-40 sm:pb-28">
-          <div className="max-w-6xl mx-auto w-full lg:grid lg:grid-cols-12 lg:gap-x-10 lg:items-end">
-            <div className="hero-in lg:col-span-7">
+          <div className="max-w-6xl mx-auto w-full">
+            <div className="hero-in">
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-lg font-medium">
                 <span className="inline-flex items-center gap-1.5 text-muted">
                   <MapPin aria-hidden="true" className="w-[1.15em] h-[1.15em] fill-accent-soft text-[#0a0a0a] dark:fill-transparent dark:text-accent-soft" strokeWidth={1.75} /> Toronto
@@ -398,22 +391,6 @@ export default function App() {
                 ))}
               </div>
             </div>
-            <aside aria-labelledby="now-h" className="hidden lg:block lg:col-span-5 hero-in">
-              <div className="border-2 border-ink bg-paper">
-                <h2 id="now-h" className="px-5 py-3 border-b-2 border-ink text-[15px] font-bold">Now</h2>
-                <ul className="divide-y divide-ink/25">
-                  {NOW.map((n) => (
-                    <li key={n.label}>
-                      <a href={n.href} className="group grid grid-cols-[6rem_1fr_auto] items-baseline gap-3 px-5 py-4 hover:bg-ink/5">
-                        <span className="text-[14px] font-medium text-muted">{n.label}</span>
-                        <span className="text-[16px] font-semibold leading-snug">{n.text}</span>
-                        <span aria-hidden="true" className="transition-transform duration-300 ease-out group-hover:translate-y-0.5">↓</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
           </div>
         </header>
 
