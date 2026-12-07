@@ -169,7 +169,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: "finance",
-    title: "Lavender Finance",
+    title: "Brightside Finance",
     kind: "Product",
     KindIcon: LayoutDashboard,
     description: "A personal finance dashboard with net-worth tracking, budgeting, transactions, and interactive charts. Internationalized, responsive, and themeable.",
@@ -177,12 +177,12 @@ const PROJECTS: Project[] = [
     github: "https://github.com/ShrutiVellanki/lavender-finance",
     live: "https://lavender-finance.vercel.app",
     image: "/projects/lavender-finance.webp",
-    imageAlt: "Lavender Finance dashboard with a net-worth chart and account totals",
+    imageAlt: "Brightside Finance dashboard with a net-worth chart and account totals",
     preview: "finance",
   },
   {
     id: "storybook",
-    title: "Lavender Storybook",
+    title: "Highlighter UI",
     kind: "Design system",
     KindIcon: Component,
     description: "A copy-paste library of 20+ accessible, theme-aware React components on a full design-token system, documented in Storybook.",
@@ -190,7 +190,7 @@ const PROJECTS: Project[] = [
     github: "https://github.com/ShrutiVellanki/lavender-storybook",
     live: "https://lavender-storybook.vercel.app",
     image: "/projects/lavender-storybook.webp",
-    imageAlt: "Lavender Storybook showing the credit card form component and its controls",
+    imageAlt: "Highlighter UI in Storybook, showing the Button docs page with its props table",
     preview: "storybook",
   },
 ];
