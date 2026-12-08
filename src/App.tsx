@@ -87,14 +87,14 @@ type Project = { title: string; description: string; href: string; hrefLabel: st
 
 const PROJECTS: Project[] = [
   {
-    title: "Brightside Finance",
+    title: "Brightside",
     description: "A personal finance dashboard with net-worth tracking, budgeting, transactions, and interactive charts. Internationalized, responsive, and themeable.",
     href: "https://lavender-finance.vercel.app",
     hrefLabel: "Live site",
     github: "https://github.com/ShrutiVellanki/lavender-finance",
   },
   {
-    title: "Brightside Design System",
+    title: "Brightside UI",
     description: "A copy-paste library of 20+ accessible, theme-aware React components on a full design-token system, documented in Storybook.",
     href: "https://lavender-storybook.vercel.app",
     hrefLabel: "Live site",
