@@ -3,263 +3,57 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  /* One family, chosen for voice: Atkinson Hyperlegible was drawn by the
-     Braille Institute for low-vision readers. Hierarchy comes from weight
-     (300 → 800) and size, not from a second face. */
+  /* Atkinson Hyperlegible was drawn by the Braille Institute for low-vision readers. */
   --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, sans-serif;
-
-  /* Monochrome core — swapped wholesale in dark mode */
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
   --color-on-accent: #0a0a0a;
-  --color-slab: var(--slab);
-  --color-band: var(--band);
-  --color-edge: var(--edge);
-  --color-on-slab: var(--on-slab);
-
-  --color-lavender-50: #fafafc;
-  --color-lavender-100: #f3f2f7;
-  --color-lavender-200: #efeef5;
-  --color-lavender-300: #dfdee8;
-  --color-lavender-400: #d0cfd9;
-  --color-lavender-500: #9893a5;
-  --color-lavender-600: #797593;
-  --color-lavender-700: #575279;
-  --color-lavender-800: #907aa9;
-  --color-lavender-900: #232136;
-  --color-lavender-950: #1a1830;
-
-  --color-iris: #907aa9;
-  --color-iris-light: #d4bdef;
-  --color-foam: #6e9a82;
-  --color-foam-light: #a8d4b8;
-  --color-love: #b4637a;
-  --color-love-light: #f082a0;
-  --color-gold: #ea9d34;
-  --color-gold-light: #fad49a;
-  --color-pine: #856b80;
-  --color-pine-light: #ccb0c6;
-  --color-rose: #d7827e;
-  --color-rose-light: #f0ada9;
-
-  /* "-ink" variants: darker shades of each accent used for small TEXT on
-     light backgrounds, so accent-colored labels meet WCAG AA 4.5:1.
-     Fills and dark-mode pastels keep the vivid base hexes. */
-  --color-iris-ink: #7a6395;
-  --color-foam-ink: #527a63;
-  --color-gold-ink: #9a6511;
-  --color-love-ink: #a85570;
-  --color-pine-ink: #7a6375;
-  --color-rose-ink: #a35450;
 }
 
 :root {
   --ink: #0a0a0a; --paper: #ffffff; --muted: #4d4d4d;
-  /* One yellow for every fill (buttons, chips, active nav, pin): --accent-soft.
-     The saturated --accent is only for yellow text on black and the progress bar. */
-  --accent: #ffd400;
-  --accent-soft: #fff0a3;
-  --accent-soft-hover: #ffe680;
-  --slab: #0a0a0a; --on-slab: #fafafa;
-  --band: #f3f3f1; /* raised neutral surface behind hero, Contact + footer */
-  --edge: var(--ink); /* edge under nav and hero, above closing band: black in light, pale yellow in dark */
+  --accent: #ffd400; --accent-soft: #fff0a3; --accent-soft-hover: #ffe680;
   color-scheme: light;
 }
 :root.dark {
   --ink: #f5f5f5; --paper: #0a0a0a; --muted: #b3b3b3;
-  /* the closing slab stays dark instead of inverting to a glare block */
-  --slab: #161616; --on-slab: #f5f5f5;
-  --band: #1b1b1b;
-  --edge: var(--accent-soft);
   color-scheme: dark;
 }
 
+html { font-size: 112.5%; }
+@media (max-width: 768px) { html { font-size: 100%; } }
 
+body {
+  font-family: var(--font-sans);
+  background-color: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-/* ── Lightbulb theme icon: glass is bright yellow when on, gray when off ── */
-.bulb .bulb-glass { transition: fill 0.16s ease-out; }
-.bulb.is-on .bulb-glass { fill: var(--accent); }
-.bulb.is-off .bulb-glass { fill: #9e9e9e; }
+@layer base {
+  ::selection { background-color: var(--accent); color: #0a0a0a; }
+  html { scrollbar-color: color-mix(in srgb, var(--ink) 45%, transparent) var(--paper); }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :where(a, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+}
 
-/* ── Closing band (Contact + footer): a raised surface with a 3px top edge in both
-   themes, with an --edge line (black in light, pale yellow in dark). ── */
-section.bg-band { box-shadow: inset 0 3px 0 var(--edge); }
-/* The hero uses the same raised surface, with the edge on its bottom: the page opens and closes alike. */
-.hero-band { box-shadow: inset 0 -3px 0 var(--edge); }
-
-/* Components layer, so Tailwind utilities (md:hidden, ml-3…) still win */
-@layer components {
-/* ── Round buttons: pale-yellow disc, 2px ink outline. Calm hover: the fill deepens. ── */
+/* The one round control: the lightbulb theme toggle */
 .toon {
   display: grid; place-items: center;
   width: 2.75rem; height: 2.75rem; border-radius: 9999px;
   background: var(--accent-soft); color: #0a0a0a;
   border: 2px solid var(--ink);
-  transition: background-color 0.15s ease-out, transform 0.12s ease-out;
+  transition: background-color 0.15s ease-out;
 }
-.toon:hover, .group:hover > .toon, .group:focus-visible > .toon { background: var(--accent-soft-hover); }
-.toon:active, .group:active > .toon { transform: scale(0.94); }
-.toon-lg { width: 3rem; height: 3rem; }
-}
-
-
-
-/* Project previews: strip colour, invert for the dark theme */
-.mono-img { filter: grayscale(1) contrast(1.08); }
-.dark .mono-img { filter: grayscale(1) invert(1) contrast(1.05); }
-/* Real screenshots get the same treatment as the drawn previews, so the row reads as one set */
-.shot { filter: grayscale(1) contrast(1.05); }
-.dark .shot { filter: grayscale(1) invert(1) contrast(1.05); }
-
-html {
-  scroll-behavior: smooth;
-  /* Slightly enlarged base (18px) — generous but conventional */
-  font-size: 112.5%;
-}
-
-/* Standard 16px base on mobile */
-@media (max-width: 768px) {
-  html { font-size: 100%; }
-}
-
-body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-kerning: normal;
-  font-optical-sizing: auto;
-}
-
-@layer base {
-  /* Selection + focus follow the live accent token (set by the token playground) */
-  ::selection { background-color: var(--accent); color: #0a0a0a; }
-
-  h1, h2, h3, h4 { text-wrap: balance; }
-  p { text-wrap: pretty; }
-
-  :where(a, button):focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
-  }
-}
-
-
-/* ── Scroll reveal ──
-   Hidden states are scoped to html.js (set in index.html) so content is
-   never gated on a transition that might not fire. */
-.js .rv {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.55s cubic-bezier(0.19, 1, 0.22, 1),
-              transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
-}
-.js .rv.show { opacity: 1; transform: translateY(0); }
-
-/* ── Stagger children ── */
-.js .sg > * {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1),
-              transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-}
-.js .sg.show > * { opacity: 1; transform: translateY(0); }
-.js .sg.show > *:nth-child(1) { transition-delay: 0s; }
-.js .sg.show > *:nth-child(2) { transition-delay: 0.06s; }
-.js .sg.show > *:nth-child(3) { transition-delay: 0.12s; }
-.js .sg.show > *:nth-child(4) { transition-delay: 0.18s; }
-.js .sg.show > *:nth-child(5) { transition-delay: 0.24s; }
-.js .sg.show > *:nth-child(6) { transition-delay: 0.3s; }
-.js .sg.show > *:nth-child(7) { transition-delay: 0.36s; }
-
-/* ── Hero fills the first viewport (dvh with vh fallback for older Safari) ── */
-.hero-full {
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-/* ── Hero entrance ── */
-/* Motion only moves content; it never hides it. If the animation is paused
-   (background tab, headless render) the hero is still fully readable. */
-.hero-in > * {
-  animation: up 1s cubic-bezier(0.19, 1, 0.22, 1) both;
-}
-.hero-in > *:nth-child(1) { animation-delay: 0.12s; }
-.hero-in > *:nth-child(2) { animation-delay: 0.28s; }
-.hero-in > *:nth-child(3) { animation-delay: 0.42s; }
-.hero-in > *:nth-child(4) { animation-delay: 0.56s; }
-.hero-in > *:nth-child(5) { animation-delay: 0.7s; }
-@keyframes up { from { transform: translateY(32px); } to { transform: translateY(0); } }
-
-/* ── Token modal (bottom sheet on mobile, centered dialog on desktop) ── */
-@keyframes sheetUp {
-  from { opacity: 0; transform: translateY(32px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes backdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.sheet-in { animation: sheetUp 0.3s cubic-bezier(0.19, 1, 0.22, 1); }
-.backdrop-in { animation: backdropIn 0.2s ease-out; }
-
-/* ── Card ──
-   Radius comes from the live --card-r token (set by the token playground);
-   fallback matches the default md step. */
-.card {
-  border-radius: var(--card-r, 12px);
-  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1),
-              box-shadow 0.35s cubic-bezier(0.19, 1, 0.22, 1),
-              border-radius 300ms ease;
-}
-.card:hover { transform: translateY(-4px); }
-
-/* ── Section number ── */
-.sec-num {
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  font-weight: 600;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.geo-bg::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.12;
-  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='1.5' fill='%23907aa9' opacity='0.3'/%3E%3Ccircle cx='60' cy='10' r='1' fill='%236e9a82' opacity='0.25'/%3E%3Ccircle cx='110' cy='10' r='1.5' fill='%23b4637a' opacity='0.2'/%3E%3Cpath d='M35 8l2 2-2 2-2-2z' fill='%23907aa9' opacity='0.15'/%3E%3Cpath d='M85 8l2 2-2 2-2-2z' fill='%23d7827e' opacity='0.15'/%3E%3Ccircle cx='35' cy='35' r='1' fill='%23ea9d34' opacity='0.2'/%3E%3Ccircle cx='85' cy='35' r='1.5' fill='%23907aa9' opacity='0.2'/%3E%3Cpath d='M10 33l2 2-2 2-2-2z' fill='%236e9a82' opacity='0.12'/%3E%3Cpath d='M60 33l2 2-2 2-2-2z' fill='%23856b80' opacity='0.15'/%3E%3Cpath d='M110 33l2 2-2 2-2-2z' fill='%23b4637a' opacity='0.12'/%3E%3Ccircle cx='10' cy='60' r='1' fill='%23d7827e' opacity='0.25'/%3E%3Ccircle cx='60' cy='60' r='1.5' fill='%23907aa9' opacity='0.18'/%3E%3Ccircle cx='110' cy='60' r='1' fill='%236e9a82' opacity='0.25'/%3E%3Cpath d='M35 58l2 2-2 2-2-2z' fill='%23ea9d34' opacity='0.12'/%3E%3Cpath d='M85 58l2 2-2 2-2-2z' fill='%23907aa9' opacity='0.12'/%3E%3Ccircle cx='35' cy='85' r='1.5' fill='%23856b80' opacity='0.2'/%3E%3Ccircle cx='85' cy='85' r='1' fill='%23ea9d34' opacity='0.2'/%3E%3Cpath d='M10 83l2 2-2 2-2-2z' fill='%23d7827e' opacity='0.15'/%3E%3Cpath d='M60 83l2 2-2 2-2-2z' fill='%236e9a82' opacity='0.12'/%3E%3Cpath d='M110 83l2 2-2 2-2-2z' fill='%23907aa9' opacity='0.15'/%3E%3Ccircle cx='10' cy='110' r='1' fill='%236e9a82' opacity='0.2'/%3E%3Ccircle cx='60' cy='110' r='1.5' fill='%23b4637a' opacity='0.2'/%3E%3Ccircle cx='110' cy='110' r='1' fill='%23856b80' opacity='0.25'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 120px 120px;
-}
-.dark .geo-bg::before { opacity: 0.06; }
-
-/* ── Body fallback colour (covers paint before WebGL boots, & for no-WebGL clients) ── */
-body { background-color: var(--paper); color: var(--ink); }
+.toon:hover { background: var(--accent-soft-hover); }
+.bulb .bulb-glass { transition: fill 0.16s ease-out; }
+.bulb.is-on .bulb-glass { fill: var(--accent); }
+.bulb.is-off .bulb-glass { fill: #9e9e9e; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .card { transition: none; }
-  .card:hover { transform: none; }
-  .rv, .sg > *, .hero-in > *, .sheet-in, .backdrop-in {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    transition: none !important;
-  }
-  .float-a, .float-b, .float-c, .float-d {
-    animation: none !important;
-  }
-  .art-in {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-  .toon { transition: none; }
-  .bulb * { transition: none !important; }
-  .toon:active, .group:active > .toon { transform: none; }
+  *, *::before, *::after { transition-duration: 0s !important; }
 }
