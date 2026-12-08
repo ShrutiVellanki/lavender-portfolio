@@ -87,13 +87,6 @@ type Project = { title: string; description: string; href: string; hrefLabel: st
 
 const PROJECTS: Project[] = [
   {
-    title: "Recipe Extraction",
-    description: "Turns unstructured recipe PDFs into schema-validated JSON. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is checked against a JSON schema.",
-    href: "https://www.loom.com/share/dada9955b1fa4f92a69dd31d77d56442",
-    hrefLabel: "Demo video",
-    github: "https://github.com/ShrutiVellanki/recipe-extraction-demo",
-  },
-  {
     title: "Brightside Finance",
     description: "A personal finance dashboard with net-worth tracking, budgeting, transactions, and interactive charts. Internationalized, responsive, and themeable.",
     href: "https://lavender-finance.vercel.app",
@@ -101,11 +94,18 @@ const PROJECTS: Project[] = [
     github: "https://github.com/ShrutiVellanki/lavender-finance",
   },
   {
-    title: "Highlighter UI",
+    title: "Brightside Design System",
     description: "A copy-paste library of 20+ accessible, theme-aware React components on a full design-token system, documented in Storybook.",
     href: "https://lavender-storybook.vercel.app",
     hrefLabel: "Live site",
     github: "https://github.com/ShrutiVellanki/lavender-storybook",
+  },
+  {
+    title: "Brightside Evals",
+    description: "Turns unstructured recipe PDFs into schema-validated JSON. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is checked against a JSON schema.",
+    href: "https://www.loom.com/share/dada9955b1fa4f92a69dd31d77d56442",
+    hrefLabel: "Demo video",
+    github: "https://github.com/ShrutiVellanki/recipe-extraction-demo",
   },
 ];
 
