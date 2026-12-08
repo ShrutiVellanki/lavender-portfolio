@@ -219,20 +219,6 @@ export default function App() {
             </p>
           </header>
 
-          <Section title="Work" icon="work">
-            <ol className="space-y-8">
-              {WORK.map((r) => (
-                <li key={r.title} className="grid sm:grid-cols-[6.5rem_1fr] gap-x-6 gap-y-1">
-                  <span className="text-muted tabular-nums">{r.period}</span>
-                  <div>
-                    <h3 className="font-bold">{r.title}, <span className="font-normal">{r.company}</span></h3>
-                    <p className="mt-1.5 text-muted leading-relaxed">{r.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Section>
-
           <Section title="Projects" icon="projects">
             <ul className="space-y-8">
               {PROJECTS.map((p) => (
@@ -248,12 +234,27 @@ export default function App() {
             </ul>
           </Section>
 
+          <Section title="Work" icon="work">
+            <ol className="space-y-8">
+              {WORK.map((r) => (
+                <li key={r.title} className="grid sm:grid-cols-[6.5rem_1fr] gap-x-6 gap-y-1">
+                  <span className="text-muted tabular-nums">{r.period}</span>
+                  <div>
+                    <h3 className="font-bold">{r.title}, <span className="font-normal">{r.company}</span></h3>
+                    <p className="mt-1.5 text-muted leading-relaxed">{r.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Section>
+
           <Section title="Talks" icon="talks">
-            <ul className="space-y-6">
+            <ul className="space-y-8">
               {TALKS.map((t) => (
                 <li key={t.title}>
-                  <h3 className="font-bold"><Ext href={t.link}>{t.title}</Ext></h3>
-                  <p className="mt-1 text-muted">{t.event}, {t.date}</p>
+                  <h3 className="font-bold">{t.title}</h3>
+                  <p className="mt-1.5 text-muted">{t.event}, {t.date}</p>
+                  <p className="mt-2"><Ext href={t.link}>Slides</Ext></p>
                 </li>
               ))}
             </ul>
