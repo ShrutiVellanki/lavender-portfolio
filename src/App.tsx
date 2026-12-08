@@ -99,7 +99,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: "Brightside Evals",
-    description: "Tests how reliably an LLM extracts structured data from unstructured recipe PDFs. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is validated against a JSON schema.",
+    description: "Evals for Brightside’s AI features: measuring how accurately an LLM categorizes transactions and answers questions about your spending.",
   },
 ];
 
