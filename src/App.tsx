@@ -83,10 +83,12 @@ const WORK: Role[] = [
   },
 ];
 
-type Project = { title: string; description: string; href: string; hrefLabel: string; github: string };
+/* Live site, demo and code links are kept for the case studies to use. */
+type Project = { slug: string; title: string; description: string; href: string; hrefLabel: string; github: string };
 
 const PROJECTS: Project[] = [
   {
+    slug: "brightside",
     title: "Brightside",
     description: "A personal finance dashboard with net-worth tracking, budgeting, transactions, and interactive charts. Internationalized, responsive, and themeable.",
     href: "https://lavender-finance.vercel.app",
@@ -94,6 +96,7 @@ const PROJECTS: Project[] = [
     github: "https://github.com/ShrutiVellanki/lavender-finance",
   },
   {
+    slug: "brightside-ui",
     title: "Brightside UI",
     description: "A copy-paste library of 20+ accessible, theme-aware React components on a full design-token system, documented in Storybook.",
     href: "https://lavender-storybook.vercel.app",
@@ -101,6 +104,7 @@ const PROJECTS: Project[] = [
     github: "https://github.com/ShrutiVellanki/lavender-storybook",
   },
   {
+    slug: "brightside-evals",
     title: "Brightside Evals",
     description: "Turns unstructured recipe PDFs into schema-validated JSON. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is checked against a JSON schema.",
     href: "https://www.loom.com/share/dada9955b1fa4f92a69dd31d77d56442",
@@ -189,8 +193,25 @@ function Section({ title, icon, children }: { title: string; icon: keyof typeof 
   );
 }
 
+/* ─── Case study placeholder, served at /case-studies/<slug> ─── */
+
+function ComingSoon({ project }: { project?: Project }) {
+  const title = project ? project.title : "Case study";
+  useEffect(() => { document.title = `${title}: case study coming soon · Shruti Vellanki`; }, [title]);
+  return (
+    <main>
+      <header className="mt-8">
+        <h1 className="text-[clamp(2.25rem,6vw,3rem)] font-extrabold leading-[1] tracking-[-0.03em]">{title}</h1>
+        <p className="mt-4 text-[1.25rem] leading-[1.5]">The case study is coming soon.</p>
+        <p className="mt-5"><a href="/" className={link}>Back to home</a></p>
+      </header>
+    </main>
+  );
+}
+
 export default function App() {
   const { dark, toggle } = useTheme();
+  const caseStudy = window.location.pathname.match(/^\/case-studies\/([^/]+)\/?$/);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -207,6 +228,7 @@ export default function App() {
           </button>
         </div>
 
+        {caseStudy ? <ComingSoon project={PROJECTS.find((p) => p.slug === caseStudy[1])} /> : (
         <main>
           <header className="mt-8">
             <h1 className="text-[clamp(2.25rem,6vw,3rem)] font-extrabold leading-[1] tracking-[-0.03em]">Shruti Vellanki</h1>
@@ -225,9 +247,10 @@ export default function App() {
                 <li key={p.title}>
                   <h3 className="font-bold">{p.title}</h3>
                   <p className="mt-1.5 text-muted leading-relaxed">{p.description}</p>
-                  <p className="mt-2 flex gap-x-5">
-                    <Ext href={p.href}>{p.hrefLabel}</Ext>
-                    <Ext href={p.github}>Code</Ext>
+                  <p className="mt-2">
+                    <a href={`/case-studies/${p.slug}`} className={link}>
+                      Case study<span className="sr-only">: {p.title}</span>
+                    </a>
                   </p>
                 </li>
               ))}
@@ -267,6 +290,7 @@ export default function App() {
             </p>
           </Section>
         </main>
+        )}
 
         <footer className="mt-20 text-[15px] text-muted">© {new Date().getFullYear()} Shruti Vellanki</footer>
       </div>
