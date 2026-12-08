@@ -83,33 +83,23 @@ const WORK: Role[] = [
   },
 ];
 
-/* Live site, demo and code links are kept for the case studies to use. */
-type Project = { slug: string; title: string; description: string; href: string; hrefLabel: string; github: string };
+/* A project without a live link yet shows "Coming soon" in its place. */
+type Project = { title: string; description: string; live?: string };
 
 const PROJECTS: Project[] = [
   {
-    slug: "brightside",
     title: "Brightside",
     description: "A personal finance dashboard with net-worth tracking, budgeting, transactions, and interactive charts. Internationalized, responsive, and themeable.",
-    href: "https://lavender-finance.vercel.app",
-    hrefLabel: "Live site",
-    github: "https://github.com/ShrutiVellanki/lavender-finance",
+    live: "https://lavender-finance.vercel.app",
   },
   {
-    slug: "brightside-ui",
     title: "Brightside UI",
     description: "A copy-paste library of 20+ accessible, theme-aware React components on a full design-token system, documented in Storybook.",
-    href: "https://lavender-storybook.vercel.app",
-    hrefLabel: "Live site",
-    github: "https://github.com/ShrutiVellanki/lavender-storybook",
+    live: "https://lavender-storybook.vercel.app",
   },
   {
-    slug: "brightside-evals",
     title: "Brightside Evals",
-    description: "Turns unstructured recipe PDFs into schema-validated JSON. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is checked against a JSON schema.",
-    href: "https://www.loom.com/share/dada9955b1fa4f92a69dd31d77d56442",
-    hrefLabel: "Demo video",
-    github: "https://github.com/ShrutiVellanki/recipe-extraction-demo",
+    description: "Tests how reliably an LLM extracts structured data from unstructured recipe PDFs. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is validated against a JSON schema.",
   },
 ];
 
@@ -193,25 +183,8 @@ function Section({ title, icon, children }: { title: string; icon: keyof typeof 
   );
 }
 
-/* ─── Case study placeholder, served at /case-studies/<slug> ─── */
-
-function ComingSoon({ project }: { project?: Project }) {
-  const title = project ? project.title : "Case study";
-  useEffect(() => { document.title = `${title}: case study coming soon · Shruti Vellanki`; }, [title]);
-  return (
-    <main>
-      <header className="mt-8">
-        <h1 className="text-[clamp(2.25rem,6vw,3rem)] font-extrabold leading-[1] tracking-[-0.03em]">{title}</h1>
-        <p className="mt-4 text-[1.25rem] leading-[1.5]">The case study is coming soon.</p>
-        <p className="mt-5"><a href="/" className={link}>Back to home</a></p>
-      </header>
-    </main>
-  );
-}
-
 export default function App() {
   const { dark, toggle } = useTheme();
-  const caseStudy = window.location.pathname.match(/^\/case-studies\/([^/]+)\/?$/);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -228,7 +201,6 @@ export default function App() {
           </button>
         </div>
 
-        {caseStudy ? <ComingSoon project={PROJECTS.find((p) => p.slug === caseStudy[1])} /> : (
         <main>
           <header className="mt-8">
             <h1 className="text-[clamp(2.25rem,6vw,3rem)] font-extrabold leading-[1] tracking-[-0.03em]">Shruti Vellanki</h1>
@@ -248,9 +220,9 @@ export default function App() {
                   <h3 className="font-bold">{p.title}</h3>
                   <p className="mt-1.5 text-muted leading-relaxed">{p.description}</p>
                   <p className="mt-2">
-                    <a href={`/case-studies/${p.slug}`} className={link}>
-                      Case study<span className="sr-only">: {p.title}</span>
-                    </a>
+                    {p.live
+                      ? <Ext href={p.live}>Live<span className="sr-only">: {p.title}</span></Ext>
+                      : <span aria-disabled="true" className="text-muted">Coming soon</span>}
                   </p>
                 </li>
               ))}
@@ -290,7 +262,6 @@ export default function App() {
             </p>
           </Section>
         </main>
-        )}
 
         <footer className="mt-20 text-[15px] text-muted">© {new Date().getFullYear()} Shruti Vellanki</footer>
       </div>
