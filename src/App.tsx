@@ -83,29 +83,23 @@ const WORK: Role[] = [
   },
 ];
 
-type Project = { title: string; description: string; href: string; hrefLabel: string; github: string };
+/* A project without a live link yet shows "Coming soon" in its place. */
+type Project = { title: string; description: string; live?: string };
 
 const PROJECTS: Project[] = [
   {
-    title: "Recipe Extraction",
-    description: "Turns unstructured recipe PDFs into schema-validated JSON. PyMuPDF pulls the text, an LLM parses it through LangChain, and every result is checked against a JSON schema.",
-    href: "https://www.loom.com/share/dada9955b1fa4f92a69dd31d77d56442",
-    hrefLabel: "Demo video",
-    github: "https://github.com/ShrutiVellanki/recipe-extraction-demo",
-  },
-  {
-    title: "Brightside Finance",
+    title: "Brightside",
     description: "A personal finance dashboard with net-worth tracking, budgeting, transactions, and interactive charts. Internationalized, responsive, and themeable.",
-    href: "https://lavender-finance.vercel.app",
-    hrefLabel: "Live site",
-    github: "https://github.com/ShrutiVellanki/lavender-finance",
+    live: "https://lavender-finance.vercel.app",
   },
   {
-    title: "Highlighter UI",
+    title: "Brightside UI",
     description: "A copy-paste library of 20+ accessible, theme-aware React components on a full design-token system, documented in Storybook.",
-    href: "https://lavender-storybook.vercel.app",
-    hrefLabel: "Live site",
-    github: "https://github.com/ShrutiVellanki/lavender-storybook",
+    live: "https://lavender-storybook.vercel.app",
+  },
+  {
+    title: "Brightside Evals",
+    description: "Evals for Brightside’s AI features: measuring how accurately an LLM categorizes transactions and answers questions about your spending.",
   },
 ];
 
@@ -136,12 +130,55 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/* ─── Section icons ───
+   Drawn to match the lightbulb: 24-unit grid, 2px round ink stroke, one shape
+   filled with the same yellow as the lit bulb's glass. */
+
+const ICONS = {
+  work: (
+    <>
+      <rect className="glass" x="2.5" y="7" width="19" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2.5 13h19" />
+    </>
+  ),
+  projects: (
+    <>
+      <rect className="glass" x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18M9.5 13l-2 2 2 2M14.5 13l2 2-2 2" />
+    </>
+  ),
+  talks: (
+    <>
+      <rect className="glass" x="9" y="2.5" width="6" height="12" rx="3" />
+      <path d="M18.5 10.5v.5a6.5 6.5 0 0 1-13 0v-.5M12 17.5v4" />
+    </>
+  ),
+  coffee: (
+    <>
+      <path className="glass" d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" />
+      <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 2.5v3M12 2.5v3" />
+    </>
+  ),
+};
+
+function SectionIcon({ name }: { name: keyof typeof ICONS }) {
+  return (
+    <svg viewBox="0 0 24 24" className="section-icon w-[28px] h-[28px] shrink-0" aria-hidden="true"
+      fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {ICONS[name]}
+    </svg>
+  );
+}
+
+function Section({ title, icon, children }: { title: string; icon: keyof typeof ICONS; children: React.ReactNode }) {
   const id = title.toLowerCase().replace(/[^a-z]+/g, "-");
   return (
-    <section aria-labelledby={id} className="mt-20">
-      <h2 id={id} className="text-[1.125rem] font-bold">{title}</h2>
-      <div className="mt-6">{children}</div>
+    <section aria-labelledby={id} className="mt-16 pt-12 border-t border-ink/15">
+      <h2 id={id} className="flex items-center gap-3 text-[1.5rem] font-bold tracking-[-0.015em]">
+        <SectionIcon name={icon} />
+        {title}
+      </h2>
+      <div className="mt-7">{children}</div>
     </section>
   );
 }
@@ -176,7 +213,7 @@ export default function App() {
             </p>
           </header>
 
-          <Section title="Work">
+          <Section title="Work" icon="work">
             <ol className="space-y-8">
               {WORK.map((r) => (
                 <li key={r.title} className="grid sm:grid-cols-[6.5rem_1fr] gap-x-6 gap-y-1">
@@ -190,33 +227,35 @@ export default function App() {
             </ol>
           </Section>
 
-          <Section title="Projects">
+          <Section title="Projects" icon="projects">
             <ul className="space-y-8">
               {PROJECTS.map((p) => (
                 <li key={p.title}>
                   <h3 className="font-bold">{p.title}</h3>
                   <p className="mt-1.5 text-muted leading-relaxed">{p.description}</p>
-                  <p className="mt-2 flex gap-x-5">
-                    <Ext href={p.href}>{p.hrefLabel}</Ext>
-                    <Ext href={p.github}>Code</Ext>
+                  <p className="mt-2">
+                    {p.live
+                      ? <Ext href={p.live}>Live<span className="sr-only">: {p.title}</span></Ext>
+                      : <span aria-disabled="true" className="text-muted">Coming soon</span>}
                   </p>
                 </li>
               ))}
             </ul>
           </Section>
 
-          <Section title="Talks">
-            <ul className="space-y-6">
+          <Section title="Talks" icon="talks">
+            <ul className="space-y-8">
               {TALKS.map((t) => (
                 <li key={t.title}>
-                  <h3 className="font-bold"><Ext href={t.link}>{t.title}</Ext></h3>
-                  <p className="mt-1 text-muted">{t.event}, {t.date}</p>
+                  <h3 className="font-bold">{t.title}</h3>
+                  <p className="mt-1.5 text-muted">{t.event}, {t.date}</p>
+                  <p className="mt-2"><Ext href={t.link}>Slides</Ext></p>
                 </li>
               ))}
             </ul>
           </Section>
 
-          <Section title="Let’s talk">
+          <Section title="Let’s talk" icon="coffee">
             <p className="leading-relaxed">
               Happy to chat with AI builders, product people, or anyone who knows a good coffee shop:{" "}
               <a href={`mailto:${EMAIL}`} className={`font-semibold ${link}`}>{EMAIL}</a>
