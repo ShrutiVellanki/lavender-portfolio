@@ -213,6 +213,20 @@ export default function App() {
             </p>
           </header>
 
+          <Section title="Work" icon="work">
+            <ol className="space-y-8">
+              {WORK.map((r) => (
+                <li key={r.title} className="grid sm:grid-cols-[6.5rem_1fr] gap-x-6 gap-y-1">
+                  <span className="text-muted tabular-nums">{r.period}</span>
+                  <div>
+                    <h3 className="font-bold">{r.title}, <span className="font-normal">{r.company}</span></h3>
+                    <p className="mt-1.5 text-muted leading-relaxed">{r.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Section>
+
           <Section title="Projects" icon="projects">
             <ul className="space-y-8">
               {PROJECTS.map((p) => (
@@ -227,20 +241,6 @@ export default function App() {
                 </li>
               ))}
             </ul>
-          </Section>
-
-          <Section title="Work" icon="work">
-            <ol className="space-y-8">
-              {WORK.map((r) => (
-                <li key={r.title} className="grid sm:grid-cols-[6.5rem_1fr] gap-x-6 gap-y-1">
-                  <span className="text-muted tabular-nums">{r.period}</span>
-                  <div>
-                    <h3 className="font-bold">{r.title}, <span className="font-normal">{r.company}</span></h3>
-                    <p className="mt-1.5 text-muted leading-relaxed">{r.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </Section>
 
           <Section title="Talks" icon="talks">
