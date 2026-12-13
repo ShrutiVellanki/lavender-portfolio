@@ -114,7 +114,7 @@ const TALKS = [
     title: "How to Add Accessibility Checks to Your Workflow",
     event: "Toronto JavaScript Meetup",
     date: "Sep 2023",
-    link: "https://docs.google.com/presentation/d/1fNus6C7VcLAzvOt0sP0vIMvvTH3_DRhFOT6VBsvqVAo/edit?slide=id.g282c81c7448_1_166#slide=id.g282c81c7448_1_166",
+    link: "https://docs.google.com/presentation/d/1SPVan6RSqGHzCr3kGDbKlUKNDt1RcQ7QC1LJ0uTIL-A/edit",
   },
 ];
 
