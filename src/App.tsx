@@ -108,7 +108,7 @@ const TALKS = [
     title: "The Current State of Cognitive Accessibility",
     event: "Toronto JavaScript Meetup",
     date: "Apr 2024",
-    link: "https://docs.google.com/presentation/d/1JY9PGEJFxRvTTRGSnXWxPeX7zwe-zKVvcjYojPiqGSU/edit?slide=id.g2cdf78d232d_0_593#slide=id.g2cdf78d232d_0_593",
+    link: "https://docs.google.com/presentation/d/1dn4-B6Nwkru8wdCqtiRsQkkyCPtWEt-dbSzw74omzkY/edit?slide=id.p1#slide=id.p1",
   },
   {
     title: "How to Add Accessibility Checks to Your Workflow",
