@@ -108,13 +108,13 @@ const TALKS = [
     title: "The Current State of Cognitive Accessibility",
     event: "Toronto JavaScript Meetup",
     date: "Apr 2024",
-    link: "https://docs.google.com/presentation/d/1JY9PGEJFxRvTTRGSnXWxPeX7zwe-zKVvcjYojPiqGSU/edit?slide=id.g2cdf78d232d_0_593#slide=id.g2cdf78d232d_0_593",
+    link: "https://docs.google.com/presentation/d/1dn4-B6Nwkru8wdCqtiRsQkkyCPtWEt-dbSzw74omzkY/edit?slide=id.p1#slide=id.p1",
   },
   {
     title: "How to Add Accessibility Checks to Your Workflow",
     event: "Toronto JavaScript Meetup",
     date: "Sep 2023",
-    link: "https://docs.google.com/presentation/d/1fNus6C7VcLAzvOt0sP0vIMvvTH3_DRhFOT6VBsvqVAo/edit?slide=id.g282c81c7448_1_166#slide=id.g282c81c7448_1_166",
+    link: "https://docs.google.com/presentation/d/1SPVan6RSqGHzCr3kGDbKlUKNDt1RcQ7QC1LJ0uTIL-A/edit",
   },
 ];
 
