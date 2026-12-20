@@ -49,13 +49,14 @@ body {
   transition: transform 0.15s ease-out;
 }
 .toon:hover { transform: scale(1.08); }
-.bulb .bulb-glass { transition: fill 0.16s ease-out; }
 .bulb .bulb-glass { fill: var(--accent); }
-/* Dark theme: the bulb glows in the dark */
-.bulb.is-off { filter: drop-shadow(0 0 6px rgb(255 212 0 / 0.55)); }
 
 /* Section icons share the bulb's drawing: ink stroke, lit-yellow glass */
 .section-icon .glass { fill: var(--accent); }
+
+/* Dark theme: icons flip to dark-yellow outlines with light-gray glass */
+.dark .bulb, .dark .section-icon { color: #c9a200; }
+.dark .bulb .bulb-glass, .dark .section-icon .glass { fill: #d4d4d4; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
