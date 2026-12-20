@@ -54,9 +54,9 @@ body {
 /* Section icons share the bulb's drawing: ink stroke, lit-yellow glass */
 .section-icon .glass { fill: var(--accent); }
 
-/* Dark theme: icons flip to dark-yellow outlines with light-gray glass */
-.dark .bulb, .dark .section-icon { color: #c9a200; }
-.dark .bulb .bulb-glass, .dark .section-icon .glass { fill: #d4d4d4; }
+/* Dark theme: the icons become plain yellow outlines; the stroke is the light */
+.dark .bulb, .dark .section-icon { color: var(--accent); }
+.dark .bulb .bulb-glass, .dark .section-icon .glass { fill: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
